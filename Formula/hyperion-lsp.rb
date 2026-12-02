@@ -3,22 +3,22 @@ class HyperionLsp < Formula
   homepage "https://github.com/hyperion-lsp/hyperion-lsp"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.3/hyperion-lsp-aarch64-apple-darwin.tar.xz"
-      sha256 "c8e3253336b8c78f68138b6e396ea020bffd872aaf93a3f56f7be21ee38b7ff2"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.4/hyperion-lsp-aarch64-apple-darwin.tar.xz"
+      sha256 "b6e528e720b0a4a65d45c9b626e3e10bd52dbd11de1b2acffd10eb147e117a45"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.3/hyperion-lsp-x86_64-apple-darwin.tar.xz"
-      sha256 "e070e4c07b56aefc65fa10c4655325af98edac0066aa54bd4c07424f20a97365"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.4/hyperion-lsp-x86_64-apple-darwin.tar.xz"
+      sha256 "8d9ff9ea3db0427c2c47b49b2fe183205f62cfd99b558729c8113f43ddd8f8c8"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.3/hyperion-lsp-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "681fa874ebe02bb18331cdc1414c77d7765c7144f51dd73b7a9b71c1ab34f296"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.4/hyperion-lsp-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "0fd9a8b6d121e516caec99be6a7857910975f4d005e4962db93138968858495d"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.3/hyperion-lsp-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "71f354cc3d73beba24c9852db4df1179129c9111dc700704347bb432545d05ea"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.1.4/hyperion-lsp-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "d33e7361f035778f2ad126ca5d82381f8ed3a6a38af7c6f11e7d6af7c975e090"
     end
   end
   # PolyForm Shield 1.0.0 is source-available; Homebrew has no SPDX entry for it.
