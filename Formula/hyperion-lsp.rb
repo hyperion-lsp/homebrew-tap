@@ -25,10 +25,18 @@ class HyperionLsp < Formula
   license :cannot_represent
 
   def install
-    bin.install "hyperion-lsp" if OS.mac? && Hardware::CPU.arm?
-    bin.install "hyperion-lsp" if OS.mac? && Hardware::CPU.intel?
-    bin.install "hyperion-lsp" if OS.linux? && Hardware::CPU.arm?
-    bin.install "hyperion-lsp" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "hyperion-lsp"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "hyperion-lsp"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "hyperion-lsp"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "hyperion-lsp"
+    end
 
     # Homebrew will automatically install these, so we don't need to do that
     doc_files = Dir["README.*", "readme.*", "LICENSE", "LICENSE.*", "CHANGELOG.*"]
