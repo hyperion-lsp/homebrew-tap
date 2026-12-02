@@ -1,10 +1,7 @@
 #!/usr/bin/env bash
-# Make the formula that dist generates pass `brew style` and `brew audit
-# --strict`. dist's template has no smoke test, formats a hash literal in a way
-# Homebrew's style rules reject, repeats the version that Homebrew derives from
-# the URL, and names a license that is not in Homebrew's SPDX list. This script
-# adjusts exactly those things. It is idempotent and never touches URLs or
-# checksums.
+# Adapt dist's generated formula to Homebrew's style and strict audit.
+# Keep the release URLs and checksums, normalize the version and license,
+# remove unused alias helpers, and add an executable smoke test.
 #
 # Usage: scripts/polish-formula.sh Formula/hyperion-lsp.rb
 set -euo pipefail
@@ -16,6 +13,19 @@ sed -i '/^  version "[^"]*"$/d' "$formula"
 
 # PolyForm Shield 1.0.0 is a valid SPDX id, but Homebrew's list lacks it.
 sed -i 's|^  license "PolyForm-Shield-1\.0\.0"$|  # PolyForm Shield 1.0.0 is source-available; Homebrew has no SPDX entry for it.\n  license :cannot_represent|' "$formula"
+
+# dist emits an alias table even when every target has zero aliases. Remove
+# the unused methods only for that shape; a real alias must survive polishing.
+ruby -e '
+  formula = File.read(ARGV.fetch(0))
+  if formula.sub!(/^  BINARY_ALIASES = \{\n(?:    "[^"]+":\s*\{\},?\n)+  \}(?:\.freeze)?\n\n/, "")
+    %w[target_triple install_binary_aliases!].each do |method|
+      formula.sub!(/^  def #{Regexp.escape(method)}\n.*?^  end\n\n/m, "") or abort "missing #{method} helper"
+    end
+    formula.sub!(/^    install_binary_aliases!\n\n/, "") or abort "missing alias installation"
+    File.write(ARGV.fetch(0), formula)
+  end
+' "$formula"
 
 # Smoke test: the binary runs and reports the formula's version.
 if ! grep -q '^  test do$' "$formula"; then
