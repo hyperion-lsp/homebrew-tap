@@ -3,22 +3,22 @@ class HyperionLsp < Formula
   homepage "https://github.com/hyperion-lsp/hyperion-lsp"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.6.0/hyperion-lsp-aarch64-apple-darwin.tar.xz"
-      sha256 "2708a0f311649e38471b8dec7a6cee4edc9a0118d68178da55fe3006de9d713d"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.7.0/hyperion-lsp-aarch64-apple-darwin.tar.xz"
+      sha256 "9b09538cbd5573538006489a3fff1def883e12c440fc49eac662889ad8191a78"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.6.0/hyperion-lsp-x86_64-apple-darwin.tar.xz"
-      sha256 "873b84589fe62257e522a6cd9ec7e8aed558b99995129b4b8855300e03385d01"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.7.0/hyperion-lsp-x86_64-apple-darwin.tar.xz"
+      sha256 "9cc77dbd1c2a9555166c1b04e126522112d5bac1e64034bd68226704335326cd"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.6.0/hyperion-lsp-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "5b2b7f06f19de9ab90f94e8208cf01c4030bb96afee57b3da59980dd64cc4c1f"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.7.0/hyperion-lsp-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "dcf0886a5d3fa6205a1f28840796a24adbbd096439e42e5d0674ef8c5bd8358c"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.6.0/hyperion-lsp-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "f5dcd0f2a736dbd84a40f9d8811e3469283f5febd2ed2efb3ddd74983092c14f"
+      url "https://github.com/hyperion-lsp/hyperion-lsp/releases/download/v0.7.0/hyperion-lsp-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "6d4110496b6e7c6ccdb1cad17d130960214a835550c76c14dcd767d70756b228"
     end
   end
   license "AGPL-3.0-only"
